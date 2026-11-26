@@ -1,0 +1,452 @@
+/* Normal adjustments stay inside the calendar; missed-item deferrals use a dialog. */
+#calendarEditorHost:not(:empty):not(.replan-mode) {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  margin: 10px 0 14px;
+}
+
+#calendarEditorHost:not(.replan-mode) .calendar-inline-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #d8e1da;
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 10px 26px rgba(31, 53, 42, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#calendarEditorHost:not(.replan-mode) .calendar-inline-head {
+  min-width: 0;
+}
+
+#calendarEditorHost:not(.replan-mode) .calendar-inline-head h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#calendarEditorHost:not(.replan-mode) .calendar-inline-hint {
+  grid-column: 1 / -1;
+  color: #5f7167;
+}
+
+#calendarEditorHost:not(.replan-mode) .calendar-inline-actions,
+#calendarEditorHost:not(.replan-mode) .calendar-edge-actions,
+#calendarEditorHost:not(.replan-mode) [data-calendar-detail] {
+  display: none;
+}
+
+#calendarEditorHost:not(.replan-mode) .calendar-inline-footer {
+  align-self: center;
+  white-space: nowrap;
+}
+
+#calendarEditorHost.replan-mode {
+  position: fixed;
+  right: 14px;
+  bottom: 18px;
+  z-index: 50;
+  width: min(400px, calc(100vw - 28px));
+  margin: 0;
+  pointer-events: none;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 14px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  pointer-events: auto;
+  border: 1px solid #d8e1da;
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.97);
+  box-shadow: 0 8px 22px rgba(31, 53, 42, 0.11);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: calendar-dialog-in 180ms ease-out;
+}
+
+#calendarEditorHost.replan-mode .missed-replan-banner {
+  grid-column: 1 / -1;
+  padding: 6px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+#calendarEditorHost.replan-mode .missed-replan-banner strong {
+  font-size: 13px;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-head {
+  grid-column: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-head h3 {
+  margin: 1px 0 0;
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-head p,
+#calendarEditorHost.replan-mode .inline-close {
+  display: none;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-hint {
+  grid-column: 1;
+  margin: 0;
+  color: #5f7167;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-actions,
+#calendarEditorHost.replan-mode .calendar-edge-actions,
+#calendarEditorHost.replan-mode [data-calendar-detail] {
+  display: none;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-footer {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-footer button {
+  min-height: 34px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.calendar-cross-month {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #e3edf2;
+  color: #3d6073;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@keyframes calendar-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Calendar colors: pine, slate blue, warm amber and restrained red. */
+#reviewView {
+  --cal-long: #526f5e;
+  --cal-long-end: #789180;
+  --cal-short: #8aa6b8;
+  --cal-short-border: #6f91a7;
+  --cal-short-text: #263f4d;
+  --cal-item: #e5c18a;
+  --cal-item-border: #d0a663;
+  --cal-item-text: #50391e;
+  --cal-important: #bf5d62;
+  --cal-grid: #e1e7e2;
+  --cal-surface: #fbfcfa;
+}
+
+#calendarGrid.calendar,
+#calendarGrid.timeline-calendar {
+  border-color: #dce4de;
+  background: var(--cal-surface);
+}
+
+.cal-weekday,
+.timeline-axis {
+  background: #f0f4f0;
+  color: #5d6f65;
+}
+
+.cal-day {
+  background: #fcfdfb;
+  box-shadow: inset 0 0 0 1px rgba(220, 228, 222, 0.72);
+}
+
+.cal-day.out {
+  background: #f4f6f3;
+  color: #9aa59e;
+}
+
+.cal-day.today {
+  box-shadow: inset 0 0 0 2px var(--cal-long);
+}
+
+.cal-event.item {
+  border-left: 3px solid #6f91a7;
+  background: #dfeaf0;
+  color: #31566b;
+}
+
+.cal-event.important {
+  border-left: 3px solid var(--cal-important);
+  background: #f3dcda;
+  color: #8d4244;
+}
+
+.timeline-track {
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc((100% / var(--days)) - 1px),
+    rgba(193, 203, 196, 0.5) calc((100% / var(--days)) - 1px),
+    rgba(193, 203, 196, 0.5) calc(100% / var(--days))
+  );
+}
+
+.timeline-bar.plan-long {
+  border: 0;
+  background: linear-gradient(90deg, var(--cal-long), var(--cal-long-end));
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(57, 83, 67, 0.16);
+}
+
+.timeline-bar.plan-short {
+  border: 1px solid var(--cal-short-border);
+  background: var(--cal-short);
+  color: var(--cal-short-text);
+  box-shadow: 0 3px 9px rgba(70, 100, 119, 0.13);
+}
+
+.timeline-bar.item {
+  border: 1px solid var(--cal-item-border);
+  background: var(--cal-item);
+  color: var(--cal-item-text);
+  box-shadow: 0 3px 9px rgba(117, 84, 37, 0.12);
+}
+
+.timeline-important-column {
+  background: rgba(191, 93, 98, 0.14);
+  box-shadow: inset 2px 0 rgba(191, 93, 98, 0.42), inset -2px 0 rgba(191, 93, 98, 0.24);
+}
+
+.timeline-important-column span {
+  border-color: rgba(191, 93, 98, 0.34);
+  background: rgba(255, 244, 242, 0.92);
+  color: #8d4244;
+}
+
+.long-dot { background: var(--cal-long) !important; }
+.short-dot { background: var(--cal-short) !important; }
+.item-dot { background: var(--cal-item) !important; }
+.important-dot { background: var(--cal-important) !important; }
+
+@media (max-width: 640px) {
+  #calendarEditorHost:not(:empty):not(.replan-mode) {
+    top: 6px;
+  }
+
+  #calendarEditorHost:not(.replan-mode) .calendar-inline-editor {
+    grid-template-columns: 1fr;
+    padding: 11px 12px;
+  }
+
+  #calendarEditorHost:not(.replan-mode) .calendar-inline-footer {
+    display: flex;
+    grid-column: 1;
+    justify-content: flex-end;
+  }
+
+  #calendarEditorHost.replan-mode {
+    right: 8px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    left: 8px;
+    width: auto;
+  }
+
+  #calendarEditorHost.replan-mode .calendar-inline-editor {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 9px 10px;
+    border-radius: 13px;
+  }
+
+  #calendarEditorHost.replan-mode .missed-replan-banner span {
+    display: none;
+  }
+
+  #calendarEditorHost.replan-mode .calendar-inline-hint {
+    font-size: 11px;
+  }
+
+  #calendarEditorHost.replan-mode .calendar-inline-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  #calendarEditorHost.replan-mode .calendar-inline-footer button {
+    min-height: 31px;
+    padding: 5px 9px;
+  }
+}
+
+/* Missed-item replanning stays compact, but now contains its own draggable timeline. */
+#calendarEditorHost.replan-mode {
+  width: min(460px, calc(100vw - 28px));
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-editor {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  max-height: min(620px, calc(100vh - 36px));
+  padding: 12px 14px;
+  overflow: auto;
+}
+
+#calendarEditorHost.replan-mode .missed-replan-banner,
+#calendarEditorHost.replan-mode .calendar-inline-head,
+#calendarEditorHost.replan-mode .calendar-inline-hint,
+#calendarEditorHost.replan-mode .calendar-inline-actions,
+#calendarEditorHost.replan-mode .calendar-edge-actions,
+#calendarEditorHost.replan-mode .calendar-inline-footer,
+#calendarEditorHost.replan-mode .replan-visual-editor {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-actions {
+  display: flex;
+}
+
+#calendarEditorHost.replan-mode .calendar-edge-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#calendarEditorHost.replan-mode .calendar-inline-footer {
+  display: flex;
+  justify-content: flex-end;
+  white-space: normal;
+}
+
+.replan-visual-editor {
+  padding: 10px;
+  border: 1px solid #dce4de;
+  border-radius: 12px;
+  background: #f8faf7;
+}
+
+.replan-visual-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #75837b;
+  font-size: 10px;
+}
+
+.replan-visual-track {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: repeating-linear-gradient(to right,#edf1ed 0,#edf1ed calc(7.142% - 1px),#d8e0da calc(7.142% - 1px),#d8e0da 7.142%);
+  touch-action: none;
+}
+
+.replan-visual-bar {
+  position: absolute;
+  top: 7px;
+  height: 30px;
+  min-width: 22px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#4d6d5b,#75917d);
+  color: #fff;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.replan-visual-bar > span {
+  position: absolute;
+  inset: 0 17px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.replan-visual-bar button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 17px;
+  border: 0;
+  background: rgba(255,255,255,.18);
+  cursor: ew-resize;
+}
+
+.replan-visual-bar button:first-child { left: 0; }
+.replan-visual-bar button:last-child { right: 0; }
+
+.replan-date-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.replan-date-inputs label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px;
+  color: #5f7167;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.replan-date-inputs input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d4dcd6;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 7px;
+  color: #24372d;
+  font: inherit;
+}
+
+@media (max-width: 640px) {
+  #calendarEditorHost.replan-mode .calendar-inline-editor {
+    max-height: calc(100vh - 92px - env(safe-area-inset-bottom));
+    padding: 10px;
+  }
+
+  #calendarEditorHost.replan-mode .calendar-edge-actions {
+    grid-template-columns: 1fr;
+  }
+
+  #calendarEditorHost.replan-mode .calendar-inline-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .replan-date-inputs {
+    grid-template-columns: 1fr;
+  }
+}

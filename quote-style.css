@@ -1,0 +1,14 @@
+.daily-message cite {
+  display: block;
+  margin-top: 7px;
+  color: #746b60;
+  font-size: 12px;
+  font-style: normal;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .daily-message cite {
+    font-size: 11px;
+  }
+}
